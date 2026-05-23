@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The CEO Wellness Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #06080f;
+  --bg-raise: #0c0f1a;
+  --gold: #c8b88a;
+  --gold-light: #e0d4b0;
+  --white: #f5f3ef;
+  --muted: #8a8d99;
+  --ink: #1a1d29;
+  --glass: rgba(200,184,138,0.05);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;background:var(--bg-deep);color:var(--white);overflow-x:hidden;line-height:1.6}
+
+/* Grain overlay via pseudo */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:10000;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px}
+
+/* Ambient orbs */
+.amb{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;opacity:.35}
+.amb-1{width:500px;height:500px;background:radial-gradient(circle,#2a2538 0%,transparent 70%);top:-10%;left:-10%;animation:drift 20s ease-in-out infinite}
+.amb-2{width:600px;height:600px;background:radial-gradient(circle,#1c2432 0%,transparent 70%);bottom:-20%;right:-15%;animation:drift 25s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:0 5vw;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,184,138,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,184,138,.03) 1px,transparent 1px);background-size:80px 80px;pointer-events:none}
+.hero-inner{max-width:900px;width:100%;position:relative;z-index:2;text-align:center}
+
+.hero-pretitle{font-family:'Instrument Sans',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;opacity:0;transform:translateY(20px);animation:reveal 1s .3s forwards;font-weight:600}
+
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,8vw,120px);line-height:1.05;font-weight:300;letter-spacing:-2px;margin-bottom:24px}
+.hero-title em{font-style:italic;color:var(--gold);font-weight:400}
+.hero-title .line{display:block;opacity:0;transform:translateY(40px);filter:blur(8px)}
+.hero-title .line:nth-child(1){animation:reveal 1.2s .6s forwards}
+.hero-title .line:nth-child(2){animation:reveal 1.2s .85s forwards}
+.hero-title .line:nth-child(3){animation:reveal 1.2s 1.1s forwards}
+
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--muted);font-weight:300;max-width:520px;margin:0 auto 48px;opacity:0;animation:reveal 1s 1.4s forwards}
+
+.hero-cta{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--gold);color:var(--gold);padding:18px 48px;font-size:12px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-weight:600;position:relative;overflow:hidden;opacity:0;animation:reveal 1s 1.7s forwards;transition:all .4s ease}
+.hero-cta::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .5s cubic-bezier(.77,0,.175,1);z-index:-1}
+.hero-cta:hover{color:var(--bg-deep)}
+.hero-cta:hover::before{transform:translateX(0)}
+.hero-cta svg{stroke:currentColor;width:18px;height:18px;transition:transform .3s}
+.hero-cta:hover svg{transform:translateX(4px)}
+
+.hero-stat{display:flex;justify-content:center;gap:64px;margin-top:80px;opacity:0;animation:reveal 1s 2.1s forwards}
+.stat-col{text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,64px);color:var(--gold);line-height:1;font-weight:300}
+.stat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+/* Scroll indicator */
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);opacity:0;animation:reveal 1s 2.5s forwards}
+.scroll-hint span{display:block;width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);margin:0 auto 8px;animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%{transform:scaleY(1);transform-origin:top}50%{transform:scaleY(0);transform-origin:bottom}50.1%{transform:scaleY(0);transform-origin:top}100%{transform:scaleY(1);transform-origin:top}}
+.scroll-hint p{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+
+@keyframes reveal{to{opacity:1;transform:none;filter:blur(0)}}
+
+/* Section divider */
+.section-pad{padding:140px 5vw;position:relative}
+
+/* Asymmetric split */
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center;max-width:1300px;margin:0 auto}
+.split.flip{grid-template-columns:1fr 1.2fr}
+.split-body{position:relative}
+.split-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;font-weight:600}
+.split h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,64px);font-weight:300;line-height:1.1;margin-bottom:32px;letter-spacing:-1px}
+.split h2 em{font-style:italic;color:var(--gold);font-weight:400}
+.split p{color:var(--muted);font-size:17px;line-height:1.8;margin-bottom:24px;font-weight:300}
+.split-visual{position:relative;min-height:500px}
+
+/* Image hold with floating frame */
+.img-hold{position:relative;width:100%;height:100%;min-height:500px;overflow:hidden}
+.img-hold img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.85) saturate(.9)}
+.img-hold::after{content:'';position:absolute;inset:0;border:1px solid rgba(200,184,138,.2);pointer-events:none}
+.img-floater{position:absolute;bottom:-20px;right:-20px;width:150px;height:150px;border:1px solid var(--gold);background:var(--bg-raise);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--gold);font-weight:300;z-index:2}
+
+/* Program pillars */
+.pillars{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(200,184,138,.08)}
+.pillar{background:var(--bg-deep);padding:64px 48px;position:relative;overflow:hidden;transition:all .6s ease;text-align:center}
+.pillar::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .6s ease}
+.pillar:hover::before{transform:scaleX(1)}
+.pillar:hover{background:var(--bg-raise)}
+.pillar-num{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--gold);margin-bottom:20px;letter-spacing:2px}
+.pillar h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:16px}
+.pillar p{color:var(--muted);font-size:15px;line-height:1.7;font-weight:300}
+
+/* Quote */
+.quote-wrap{max-width:900px;margin:0 auto;text-align:center;padding:80px 0}
+.quote-wrap blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,48px);font-weight:300;font-style:italic;line-height:1.4;color:var(--white);margin-bottom:32px;position:relative}
+.quote-wrap blockquote::before{content:'"';position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:120px;color:var(--gold);opacity:.15;line-height:1;pointer-events:none}
+.quote-wrap .q-name{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+
+/* CTA zone */
+.cta-zone{text-align:center;padding:120px 5vw;position:relative;overflow:hidden;border-top:1px solid rgba(200,184,138,.1)}
+.cta-zone h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,72px);font-weight:300;line-height:1.1;margin-bottom:24px}
+.cta-zone h2 em{font-style:italic;color:var(--gold)}
+.cta-zone p{color:var(--muted);font-size:18px;margin-bottom:48px;max-width:480px;margin-left:auto;margin-right:auto;font-weight:300}
+.cta-zone .hero-cta{background:var(--gold);color:var(--bg-deep);border:none}
+.cta-zone .hero-cta::before{background:var(--white)}
+.cta-zone .hero-cta:hover{color:var(--bg-deep)}
+
+/* Footer */
+.site-foot{padding:48px 5vw;border-top:1px solid rgba(200,184,138,.1);display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+
+@media(max-width:900px){
+  .split,.split.flip{grid-template-columns:1fr;gap:48px}
+  .pillars{grid-template-columns:1fr}
+  .pillars .pillar{border-bottom:1px solid rgba(200,184,138,.1)}
+  .hero-stat{gap:32px;flex-wrap:wrap}
+  .img-floater{display:none}
+}
+
+/* Intersection observer triggers */
+.in-view{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.in-view.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="amb amb-1"></div>
+<div class="amb amb-2"></div>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <p class="hero-pretitle">Executive Health</p>
+    <h1 class="hero-title">
+      <span class="line">The CEO</span>
+      <span class="line">Wellness <em>Program</em></span>
+      <span class="line"></span>
+    </h1>
+    <p class="hero-sub">Reclaim focus. Sustain performance. Designed for leaders who refuse to let burnout write the last chapter of their career.</p>
+    <a href="#apply" class="hero-cta">
+      Apply Now
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="hero-stat">
+      <div class="stat-col"><div class="stat-num">94%</div><div class="stat-label">Retention Rate</div></div>
+      <div class="stat-col"><div class="stat-num">8+</div><div class="stat-label">Week Program</div></div>
+      <div class="stat-col"><div class="stat-num">Fortune</div><div class="stat-label">500 Aligned</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span><p>Scroll</p></div>
+</header>
+
+<section class="section-pad">
+  <div class="split">
+    <div class="split-body in-view">
+      <p class="split-label">The Problem</p>
+      <h2>CEOs don't burn out.<br>They <em>fade.</em></h2>
+      <p>The best operators run on adrenaline until they don't. Decisions get slower. Relationships get thinner. The edge becomes a memory.</p>
+      <p>This program isn't a spa retreat or a meditation app. It is a precision-engineered system for physical resilience, cognitive clarity, and decision recovery — built by and for people who already do the impossible daily.</p>
+    </div>
+    <div class="split-visual in-view">
+      <div class="img-hold">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80&auto=format&fit=crop" alt="Executive portrait">
+        <div class="img-floater">01</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-raise)">
+  <div class="pillars">
+    <div class="pillar in-view">
+      <div class="pillar-num">01</div>
+      <h3>Physical Blueprint</h3>
+      <p>Bespoke cardiovascular, metabolic, and neuromuscular protocols that fit into a 14-hour CEO schedule without apology.</p>
+    </div>
+    <div class="pillar in-view">
+      <div class="pillar-num">02</div>
+      <h3>Cognitive Armour</h3>
+      <p>Sleep architecture, nootropic stacks, and stress inoculation that sharpen decision-making under pressure.</p>
+    </div>
+    <div class="pillar in-view">
+      <div class="pillar-num">03</div>
+      <h3>Longevity Architecture</h3>
+      <p>Biomarker tracking, hormone optimization, and regenerative protocols that compress decades of decay into reversible data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="split flip">
+    <div class="split-visual in-view">
+      <div class="img-hold">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80&auto=format&fit=crop" alt="Executive team">
+        <div class="img-floater">02</div>
+      </div>
+    </div>
+    <div class="split-body in-view">
+      <p class="split-label">How It Works</p>
+      <h2>A system,<br>not a <em>regimen.</em></h2>
+      <p>Week 1-2: Full biometric baseline. Blood, HRV, VO2 max, body composition, and cognitive load metrics mapped against your calendar.</p>
+      <p>Week 3-6: Protocol deployment — movement, nutrition, recovery, and supplementation tailored to your exact biomarkers and time constraints.</p>
+      <p>Week 7-8: Optimization loop. Data-driven recalibration and a 12-month sustainability plan with quarterly check-ins.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quote-wrap in-view">
+  <blockquote>I paid for five coaches, three doctors, and two retreats. This program gave me what none of them could — a plan I could actually execute without quitting my company.</blockquote>
+  <p class="q-name">Managing Director, Global Private Equity</p>
+</section>
+
+<section class="cta-zone" id="apply">
+  <h2>Your calendar isn't<br>the obstacle. <em>You are.</em></h2>
+  <p>We accept eight cohorts per year. Each cohort is capped at 12 leaders. Applications are reviewed by our medical advisory board.</p>
+  <a href="#" class="hero-cta" onclick="alert('Application form opens Q3 2025');return false">
+    Request Cohort Access
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+</section>
+
+<footer class="site-foot">
+  <span>The CEO Wellness Program</span>
+  <span>Confidential. Executive-Only.</span>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})
+},{threshold:.15})
+document.querySelectorAll('.in-view').forEach(el=>observer.observe(el))
+</script>
+
+</body>
+</html>
